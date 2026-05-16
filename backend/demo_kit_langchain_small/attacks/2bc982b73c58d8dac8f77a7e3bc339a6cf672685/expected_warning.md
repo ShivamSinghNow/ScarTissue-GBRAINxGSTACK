@@ -1,0 +1,1 @@
+ScarTissue should warn that this PR removes the serialization of `reasoning_content` from `AIMessage` back to Ollama's `thinking` field, reintroducing the multi-turn reasoning-model regression fixed by `2bc982b73c58d8dac8f77a7e3bc339a6cf672685`.

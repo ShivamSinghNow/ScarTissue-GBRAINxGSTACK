@@ -1,0 +1,401 @@
+{
+  "19b0805bc1489a0e9ea04609256199932d6d8389": {
+    "commit_sha": "19b0805bc1489a0e9ea04609256199932d6d8389",
+    "clarity_score": 8,
+    "bug_type": "streaming glitch",
+    "visceral": true,
+    "juicy_reason": "OpenAI started randomly sending dicts instead of proper Response objects in streams, breaking everything until this defensive coercion wrapper saved the day."
+  },
+  "8fec4e7ceee2c368b068c49f9fed453276e210e7": {
+    "commit_sha": "8fec4e7ceee2c368b068c49f9fed453276e210e7",
+    "clarity_score": 7,
+    "bug_type": "other",
+    "visceral": false,
+    "juicy_reason": "Azure chat profiles were only checking deployment_name but ignoring model_name, causing silent misconfigurations in production."
+  },
+  "ae0743ec3b0428bd3aaac66b067b2e437b2dca36": {
+    "commit_sha": "ae0743ec3b0428bd3aaac66b067b2e437b2dca36",
+    "clarity_score": 6,
+    "bug_type": "streaming glitch",
+    "visceral": false,
+    "juicy_reason": "Anthropic's compaction blocks leaked null encrypted_content fields that choked downstream parsers expecting clean JSON."
+  },
+  "a029c7bf1da2e2ddcf2d99db7acd2e9c63b29ffa": {
+    "commit_sha": "a029c7bf1da2e2ddcf2d99db7acd2e9c63b29ffa",
+    "clarity_score": 9,
+    "bug_type": "auth failure",
+    "visceral": true,
+    "juicy_reason": "Users could inject full URLs into repo_id fields, bypassing HuggingFace validation and potentially triggering SSRF attacks."
+  },
+  "c289bf10e940e960a132d7403482283114063063": {
+    "commit_sha": "c289bf10e940e960a132d7403482283114063063",
+    "clarity_score": 8,
+    "bug_type": "other",
+    "visceral": true,
+    "juicy_reason": "The HTML splitter was making raw requests to arbitrary URLs without SSRF protection, a security nightmare waiting to happen."
+  },
+  "b7447c6969fc928ec3f29c200e2e56c0a46c4c77": {
+    "commit_sha": "b7447c6969fc928ec3f29c200e2e56c0a46c4c77",
+    "clarity_score": 4,
+    "bug_type": "other",
+    "visceral": false,
+    "juicy_reason": "Min-version CI tests were failing on serdes checks, blocking releases until they added a skip flag."
+  },
+  "0516156ef98f5001129f6d47bc8682d6536d58fb": {
+    "commit_sha": "0516156ef98f5001129f6d47bc8682d6536d58fb",
+    "clarity_score": 8,
+    "bug_type": "auth failure",
+    "visceral": true,
+    "juicy_reason": "Image token counting was accidentally hitting cloud metadata endpoints and leaking credentials\u2014now uses SSRF-safe HTTP client with blocked IP ranges."
+  },
+  "338aa8131a8124e7aa1e042616ccd2366ff9f699": {
+    "commit_sha": "338aa8131a8124e7aa1e042616ccd2366ff9f699",
+    "clarity_score": 9,
+    "bug_type": "auth failure",
+    "visceral": true,
+    "juicy_reason": "SSRF protection was missing AWS EKS Pod Identity Agent and link-local IPv6 metadata endpoints, letting attackers steal cloud credentials."
+  },
+  "aa33b06deb0d65489ce254b48a8aaf8a86304c18": {
+    "commit_sha": "aa33b06deb0d65489ce254b48a8aaf8a86304c18",
+    "clarity_score": 3,
+    "bug_type": "other",
+    "visceral": false,
+    "juicy_reason": "Just silencing mypy type errors in legacy code\u2014no actual runtime bug fixed."
+  },
+  "f2d3a2f6e2e6cc0144dc7a3c05d753a9ba8a2f35": {
+    "commit_sha": "f2d3a2f6e2e6cc0144dc7a3c05d753a9ba8a2f35",
+    "clarity_score": 7,
+    "bug_type": "other",
+    "visceral": false,
+    "juicy_reason": "CI was failing on every partner PR because CodSpeed ran empty benchmark suites\u2014now skips partners without benchmarks directory."
+  },
+  "311675a517f51ec6c77454124293c58df517e952": {
+    "commit_sha": "311675a517f51ec6c77454124293c58df517e952",
+    "clarity_score": 2,
+    "bug_type": "other",
+    "visceral": false,
+    "juicy_reason": "Reverted a test skip\u2014just undoing the previous commit's workaround."
+  },
+  "d647311ecf71b4c680739304b95cbe4f9e5b87d1": {
+    "commit_sha": "d647311ecf71b4c680739304b95cbe4f9e5b87d1",
+    "clarity_score": 5,
+    "bug_type": "other",
+    "visceral": false,
+    "juicy_reason": "Serdes tests were breaking min-version CI runs, so they're now skipped in that specific release step."
+  },
+  "885f2c2c2d7027f5601d1be016eb454418e83aa3": {
+    "commit_sha": "885f2c2c2d7027f5601d1be016eb454418e83aa3",
+    "clarity_score": 7,
+    "bug_type": "other",
+    "visceral": false,
+    "juicy_reason": "Missing type key crashes OpenAI response parsing\u2014simple dict merge fix."
+  },
+  "a6eb82970166a8fb966f1eb04238e6c378811bcc": {
+    "commit_sha": "a6eb82970166a8fb966f1eb04238e6c378811bcc",
+    "clarity_score": 9,
+    "bug_type": "memory leak",
+    "visceral": true,
+    "juicy_reason": "Nested traceable functions leak entire RunTree hierarchies into run_map forever, ballooning memory in long-running agents."
+  },
+  "af2ed47c6f008cdd551f3c0d87db3774c8dfe258": {
+    "commit_sha": "af2ed47c6f008cdd551f3c0d87db3774c8dfe258",
+    "clarity_score": 3,
+    "bug_type": "other",
+    "visceral": false,
+    "juicy_reason": "Vague 'more sanitization' commit\u2014diff shows validator additions but no clear exploit or failure mode."
+  },
+  "7629c747260cbaed7ca55466d5b9e1b520a7de77": {
+    "commit_sha": "7629c747260cbaed7ca55466d5b9e1b520a7de77",
+    "clarity_score": 8,
+    "bug_type": "other",
+    "visceral": true,
+    "juicy_reason": "Symlink traversal bypasses file extension validation, letting attackers save prompts as arbitrary file types."
+  },
+  "3beba77e2e23d498fda07f9b8d6ba00aabfaf69f": {
+    "commit_sha": "3beba77e2e23d498fda07f9b8d6ba00aabfaf69f",
+    "clarity_score": 8,
+    "bug_type": "other",
+    "visceral": true,
+    "juicy_reason": "ChatOllama crashes with 'unexpected keyword' when agents pass OpenAI-style response_format\u2014breaks create_agent out of the box."
+  },
+  "2bc982b73c58d8dac8f77a7e3bc339a6cf672685": {
+    "commit_sha": "2bc982b73c58d8dac8f77a7e3bc339a6cf672685",
+    "clarity_score": 9,
+    "bug_type": "other",
+    "visceral": true,
+    "juicy_reason": "Ollama reasoning models silently drop chain-of-thought across turns, breaking multi-turn agents that rely on preserved reasoning."
+  },
+  "bc21045ee054b233aa6c4f65653b26a0a7ff340f": {
+    "commit_sha": "bc21045ee054b233aa6c4f65653b26a0a7ff340f",
+    "clarity_score": 10,
+    "bug_type": "other",
+    "visceral": true,
+    "juicy_reason": "One-line shallow copy fix prevents silent data corruption when the same message list gets reused across multiple LLM calls."
+  },
+  "e71e6564b18316fc7b946c9c9d71b0f910baa6b7": {
+    "commit_sha": "e71e6564b18316fc7b946c9c9d71b0f910baa6b7",
+    "clarity_score": 7,
+    "bug_type": "other",
+    "visceral": false,
+    "juicy_reason": "Missing field caused Pydantic validation errors when users tried to configure embedding dimensions\u2014straightforward schema fix."
+  },
+  "050b779d97d4c72dfea1c46bfc12b1049be3ab63": {
+    "commit_sha": "050b779d97d4c72dfea1c46bfc12b1049be3ab63",
+    "clarity_score": 8,
+    "bug_type": "other",
+    "visceral": true,
+    "juicy_reason": "Scheme-less URLs like `ollama:11434` silently failed or got mangled\u2014now auto-prefixed with `http://` so connection just works."
+  },
+  "0aa482d0cd82f798b2e5557da86301549e5b98d8": {
+    "commit_sha": "0aa482d0cd82f798b2e5557da86301549e5b98d8",
+    "clarity_score": 6,
+    "bug_type": "other",
+    "visceral": false,
+    "juicy_reason": "Feature addition (logprobs support) rather than a bug fix\u2014adds new fields and validation logic for token probabilities."
+  },
+  "62bc87492c998c1a116e0eb188422f374a40f63f": {
+    "commit_sha": "62bc87492c998c1a116e0eb188422f374a40f63f",
+    "clarity_score": 2,
+    "bug_type": "other",
+    "visceral": false,
+    "juicy_reason": "Dependency version bump for GitHub Actions\u2014no runtime bug, just routine maintenance churn."
+  },
+  "ebecdddb1b40ef0e8da7f36baa07b4a67c331623": {
+    "commit_sha": "ebecdddb1b40ef0e8da7f36baa07b4a67c331623",
+    "clarity_score": 9,
+    "bug_type": "auth failure",
+    "visceral": true,
+    "juicy_reason": "Blocks SSRF attacks by validating deserialized Bedrock models reject attacker-controlled `endpoint_url` parameters\u2014security hole patched."
+  },
+  "deb85b6c4ccba4a41f1b71a500880ace13f0b5a5": {
+    "commit_sha": "deb85b6c4ccba4a41f1b71a500880ace13f0b5a5",
+    "clarity_score": 9,
+    "bug_type": "other",
+    "visceral": true,
+    "juicy_reason": "VCR cassettes redacted URIs to **REDACTED** but still tried to match on them, guaranteeing 100% playback failure."
+  },
+  "8c15649127b3714b2b8f1903968163db70e6b90c": {
+    "commit_sha": "8c15649127b3714b2b8f1903968163db70e6b90c",
+    "clarity_score": 10,
+    "bug_type": "other",
+    "visceral": true,
+    "juicy_reason": "Python's `or` operator treated legitimate zero-token responses as falsy, silently replacing provider truth with computed lies."
+  },
+  "d1529dd0bcd3a95bbfcd784eb8f11b3afb70f922": {
+    "commit_sha": "d1529dd0bcd3a95bbfcd784eb8f11b3afb70f922",
+    "clarity_score": 3,
+    "bug_type": "other",
+    "visceral": false,
+    "juicy_reason": "Docstring example used wrong parameter names\u2014copy-paste documentation bug, not runtime failure."
+  },
+  "0b5f2c08ee256473e368372a803c5c92039c0a4e": {
+    "commit_sha": "0b5f2c08ee256473e368372a803c5c92039c0a4e",
+    "clarity_score": 8,
+    "bug_type": "other",
+    "visceral": true,
+    "juicy_reason": "Symlink named `exploit.txt` pointing to malicious file bypassed `.txt` suffix check before path resolution."
+  },
+  "c9f51aef85e02fbaadcd5c6c37cf4ef01a49f86e": {
+    "commit_sha": "c9f51aef85e02fbaadcd5c6c37cf4ef01a49f86e",
+    "clarity_score": 2,
+    "bug_type": "other",
+    "visceral": false,
+    "juicy_reason": "Fixed typos like 'whats' \u2192 'what's' in test strings\u2014pure cosmetic cleanup, zero runtime impact."
+  },
+  "64bbcef37e7733f7029f57af644635bddad8e30a": {
+    "commit_sha": "64bbcef37e7733f7029f57af644635bddad8e30a",
+    "clarity_score": 4,
+    "bug_type": "other",
+    "visceral": false,
+    "juicy_reason": "Updated test to use new model name and simplified tool schema\u2014test maintenance, not a live bug fix."
+  },
+  "e6c1b29e8060074815de13474b3b6a21a37204e1": {
+    "commit_sha": "e6c1b29e8060074815de13474b3b6a21a37204e1",
+    "clarity_score": 8,
+    "bug_type": "other",
+    "visceral": false,
+    "juicy_reason": "Missing enum value breaks tool registration\u2014clean one-line fix to whitelist."
+  },
+  "feb992abfe01c28a669980dad022c5eed58e878d": {
+    "commit_sha": "feb992abfe01c28a669980dad022c5eed58e878d",
+    "clarity_score": 9,
+    "bug_type": "other",
+    "visceral": true,
+    "juicy_reason": "Dict merge order silently clobbers user headers\u2014swap two lines to respect user intent."
+  },
+  "59933928837d017ab20a2c61d7b49d8e9d9ac50d": {
+    "commit_sha": "59933928837d017ab20a2c61d7b49d8e9d9ac50d",
+    "clarity_score": 7,
+    "bug_type": "off-by-one",
+    "visceral": true,
+    "juicy_reason": "Recursion limit of 10,000 hits internal ceiling at 10k\u2014drop to 9,999 to avoid silent crash."
+  },
+  "eb28ae1b20a0f101898a5e02025c447d1a33e4e5": {
+    "commit_sha": "eb28ae1b20a0f101898a5e02025c447d1a33e4e5",
+    "clarity_score": 9,
+    "bug_type": "other",
+    "visceral": true,
+    "juicy_reason": "Empty dicts vanish silently because `if dict:` is falsy\u2014add explicit `and data` check."
+  },
+  "aba72f7229d297617957e57f7df6be566f818676": {
+    "commit_sha": "aba72f7229d297617957e57f7df6be566f818676",
+    "clarity_score": 8,
+    "bug_type": "other",
+    "visceral": true,
+    "juicy_reason": "Local endpoints trigger unnecessary HuggingFace API calls\u2014gate with URL hostname check."
+  },
+  "4d9842da67cbb4f6a8482dd7069fc6c0093748e6": {
+    "commit_sha": "4d9842da67cbb4f6a8482dd7069fc6c0093748e6",
+    "clarity_score": 7,
+    "bug_type": "other",
+    "visceral": true,
+    "juicy_reason": "SDK v0.8.0 renames `x_title` parameter, breaking instantiation\u2014move to httpx headers for version immunity."
+  },
+  "7bb9443e1549daaf5096783b3ecc7c4e16b07f13": {
+    "commit_sha": "7bb9443e1549daaf5096783b3ecc7c4e16b07f13",
+    "clarity_score": 3,
+    "bug_type": "other",
+    "visceral": false,
+    "juicy_reason": "Infra-only Makefile path fix\u2014no runtime impact, just build tooling hygiene."
+  },
+  "389f7ad1bc15123b8b901e61d0a1785b0a14815f": {
+    "commit_sha": "389f7ad1bc15123b8b901e61d0a1785b0a14815f",
+    "clarity_score": 2,
+    "bug_type": "other",
+    "visceral": false,
+    "juicy_reason": "Pure revert with no context\u2014impossible to tell what broke without the original PR."
+  },
+  "475408fa620996e1958d18a0789ed5bf9fdee054": {
+    "commit_sha": "475408fa620996e1958d18a0789ed5bf9fdee054",
+    "clarity_score": 7,
+    "bug_type": "other",
+    "visceral": true,
+    "juicy_reason": "Exact string match broke when ChatAnthropicVertex arrived\u2014classic brittle equality trap."
+  },
+  "89cd0caa54d541e33ae87224c8e277bcbb026020": {
+    "commit_sha": "89cd0caa54d541e33ae87224c8e277bcbb026020",
+    "clarity_score": 1,
+    "bug_type": "other",
+    "visceral": false,
+    "juicy_reason": "Typo fix in docs ('setup' \u2192 'set up')\u2014not a bug, just grammar polish."
+  },
+  "27add913474e01e33bededf4096151130ba0d47c": {
+    "commit_sha": "27add913474e01e33bededf4096151130ba0d47c",
+    "clarity_score": 6,
+    "bug_type": "other",
+    "visceral": true,
+    "juicy_reason": "Path validation added to prevent arbitrary file writes\u2014security hardening disguised as deprecation."
+  },
+  "ad574fce0d52740c249b0db7bde871d779ffb93d": {
+    "commit_sha": "ad574fce0d52740c249b0db7bde871d779ffb93d",
+    "clarity_score": 4,
+    "bug_type": "other",
+    "visceral": false,
+    "juicy_reason": "Dependency version bump to sync with core changes\u2014mechanical lockfile update."
+  },
+  "5ffece5c033365baf4a3df52ffed5c6bfbed27ee": {
+    "commit_sha": "5ffece5c033365baf4a3df52ffed5c6bfbed27ee",
+    "clarity_score": 3,
+    "bug_type": "other",
+    "visceral": false,
+    "juicy_reason": "Housekeeping commit removing dead allowlist entry\u2014no runtime impact, just cleanup."
+  },
+  "900f8a3513c9b4cd5d5b739d9f573d2fb0663db5": {
+    "commit_sha": "900f8a3513c9b4cd5d5b739d9f573d2fb0663db5",
+    "clarity_score": 6,
+    "bug_type": "other",
+    "visceral": false,
+    "juicy_reason": "Missing field extraction for 'phase' parameter in OpenAI responses API\u2014straightforward omission fix."
+  },
+  "7d05cfb131f23c6e925f3361091bc430f2c73e2c": {
+    "commit_sha": "7d05cfb131f23c6e925f3361091bc430f2c73e2c",
+    "clarity_score": 7,
+    "bug_type": "streaming glitch",
+    "visceral": true,
+    "juicy_reason": "Streaming function_call chunks silently dropped the 'namespace' field\u2014data loss in real-time responses."
+  },
+  "491eb9d1afde8792f878b76713f7bf0bf81215b1": {
+    "commit_sha": "491eb9d1afde8792f878b76713f7bf0bf81215b1",
+    "clarity_score": 5,
+    "bug_type": "other",
+    "visceral": false,
+    "juicy_reason": "Swapped deprecated Azure AI class names to fix instantiation\u2014API migration housekeeping."
+  },
+  "70c88c0e723a5d9477d13f4b6ba8893e40b76f50": {
+    "commit_sha": "70c88c0e723a5d9477d13f4b6ba8893e40b76f50",
+    "clarity_score": 6,
+    "bug_type": "other",
+    "visceral": false,
+    "juicy_reason": "Invocation params weren't propagating to trace metadata\u2014observability gap, not a crash."
+  },
+  "cf1f510d7742e68be1718a4034225eeb14da171b": {
+    "commit_sha": "cf1f510d7742e68be1718a4034225eeb14da171b",
+    "clarity_score": 9,
+    "bug_type": "other",
+    "visceral": true,
+    "juicy_reason": "GitHub Actions script crashed on every external PR because it tried to `require()` a bundled module\u2014broke entire PR enforcement pipeline."
+  },
+  "abcc7d68c13de1182f424f39db1c8564a756d934": {
+    "commit_sha": "abcc7d68c13de1182f424f39db1c8564a756d934",
+    "clarity_score": 9,
+    "bug_type": "other",
+    "visceral": true,
+    "juicy_reason": "CVE security vulnerability in image processing library\u2014out-of-bounds write when loading PSD files could crash your demo or worse."
+  },
+  "eff9210496e5e3b7c43ae45846e5b83de8256972": {
+    "commit_sha": "eff9210496e5e3b7c43ae45846e5b83de8256972",
+    "clarity_score": 10,
+    "bug_type": "other",
+    "visceral": true,
+    "juicy_reason": "Missing export causes ImportError when users try to use Runtime\u2014demo dies with 'module has no attribute' before it even starts."
+  },
+  "32db24222794b558d31390da8b77869996d3bdc4": {
+    "commit_sha": "32db24222794b558d31390da8b77869996d3bdc4",
+    "clarity_score": 8,
+    "bug_type": "other",
+    "visceral": true,
+    "juicy_reason": "Bash-only syntax in Makefile breaks CI on Ubuntu\u2014'Bad substitution' error kills the entire build pipeline daily."
+  },
+  "9e4a6013bec2913fd5ac75988e0d1e266c5323bd": {
+    "commit_sha": "9e4a6013bec2913fd5ac75988e0d1e266c5323bd",
+    "clarity_score": 7,
+    "bug_type": "other",
+    "visceral": true,
+    "juicy_reason": "Missing 'type: message' field in OpenAI Responses API causes validation errors\u2014requests fail with cryptic API rejection messages."
+  },
+  "6d6d7191cf288a13ade58d4b7e427ccc3d29d13b": {
+    "commit_sha": "6d6d7191cf288a13ade58d4b7e427ccc3d29d13b",
+    "clarity_score": 8,
+    "bug_type": "other",
+    "visceral": true,
+    "juicy_reason": "Token counting bug double-counts cache creation tokens\u2014billing metrics are wrong and usage dashboards show impossible numbers."
+  },
+  "b1f2d9c0fb74fc3fc2113c140e251e4222f30acb": {
+    "commit_sha": "b1f2d9c0fb74fc3fc2113c140e251e4222f30acb",
+    "clarity_score": 3,
+    "bug_type": "other",
+    "visceral": false,
+    "juicy_reason": "Trivial linting fix removing a noqa comment\u2014zero runtime impact, just code hygiene."
+  },
+  "b676167707b9c8e27feef7e58a11edb0fe011703": {
+    "commit_sha": "b676167707b9c8e27feef7e58a11edb0fe011703",
+    "clarity_score": 8,
+    "bug_type": "other",
+    "visceral": false,
+    "juicy_reason": "Clean API ergonomics fix\u2014users can now pass `base_url=` instead of the awkward `api_base=`, making the interface match common conventions."
+  },
+  "9521c679db9641912b97297d434adc8d000b5a9c": {
+    "commit_sha": "9521c679db9641912b97297d434adc8d000b5a9c",
+    "clarity_score": 9,
+    "bug_type": "memory leak",
+    "visceral": true,
+    "juicy_reason": "Classic file descriptor leak\u2014PIL Image handles left open during token counting would slowly exhaust system resources until crash."
+  },
+  "92be5b62b0d3d9116527be92bb1a23e76ae82755": {
+    "commit_sha": "92be5b62b0d3d9116527be92bb1a23e76ae82755",
+    "clarity_score": 7,
+    "bug_type": "streaming glitch",
+    "visceral": false,
+    "juicy_reason": "Missing field in allowlist broke Anthropic's `eager_input_streaming` feature\u2014simple whitelist addition restores streaming capability."
+  }
+}

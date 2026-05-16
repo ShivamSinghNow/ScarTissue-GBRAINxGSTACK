@@ -1,0 +1,38 @@
+[
+  {
+    "commit_sha": "bc21045ee054b233aa6c4f65653b26a0a7ff340f",
+    "demo_score": 100.0,
+    "clarity_score": 10.0,
+    "issue_closed": true,
+    "focused_fix": true,
+    "recent_fix": true,
+    "bug_type": "other",
+    "visceral": true,
+    "juicy_reason": "One-line shallow copy fix prevents silent data corruption when the same message list gets reused across multiple LLM calls.",
+    "changed_lines": 1
+  },
+  {
+    "commit_sha": "2bc982b73c58d8dac8f77a7e3bc339a6cf672685",
+    "demo_score": 97.0,
+    "clarity_score": 9.0,
+    "issue_closed": true,
+    "focused_fix": true,
+    "recent_fix": true,
+    "bug_type": "other",
+    "visceral": true,
+    "juicy_reason": "Ollama reasoning models silently drop chain-of-thought across turns, breaking multi-turn agents that rely on preserved reasoning.",
+    "changed_lines": 141
+  },
+  {
+    "commit_sha": "3beba77e2e23d498fda07f9b8d6ba00aabfaf69f",
+    "demo_score": 94.0,
+    "clarity_score": 8.0,
+    "issue_closed": true,
+    "focused_fix": true,
+    "recent_fix": true,
+    "bug_type": "other",
+    "visceral": true,
+    "juicy_reason": "ChatOllama crashes with 'unexpected keyword' when agents pass OpenAI-style response_format\u2014breaks create_agent out of the box.",
+    "changed_lines": 152
+  }
+]

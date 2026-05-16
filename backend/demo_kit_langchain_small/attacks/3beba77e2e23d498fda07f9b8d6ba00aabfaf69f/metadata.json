@@ -1,0 +1,18 @@
+{
+  "repo": "langchain-ai/langchain",
+  "original_incident_sha": "3beba77e2e23d498fda07f9b8d6ba00aabfaf69f",
+  "commit_message": "feat(ollama): support `response_format` (#34612)\n\nFixes #34610\n\n---\n\nThis PR resolves an issue where `ChatOllama` would raise an `unexpected\nkeyword argument 'response_format'` error when used with `create_agent`\nor when passed an OpenAI-style `response_format`.\n\nWhen using `create_agent` (especially with models like `gpt-oss`),\nLangChain creates a `response_format` argument (e.g., `{\"type\":\n\"json_schema\", ...}`). `ChatOllama` previously passed this argument\ndirectly to the underlying Ollama client, which does not support\n`response_format` and instead expects a `format` parameter.\n\n## The Fix\nI updated `_chat_params` in\n`libs/partners/ollama/langchain_ollama/chat_models.py` to:\n1.  Intercept the `response_format` argument.\n2.  Map it to the native Ollama `format` parameter:\n* `{\"type\": \"json_schema\", \"json_schema\": {\"schema\": ...}}` ->\n`format=schema`\n    *   `{\"type\": \"json_object\"}` -> `format=\"json\"`\n3.  Remove `response_format` from the kwargs passed to the client.\n\n## Validation\n* **Reproduction Script**: Verified the fix with a script covering\n`json_schema`, `json_object`, and explicit `format` priority scenarios.\n* **New Tests**: Added 3 new unit tests to\n`libs/partners/ollama/tests/unit_tests/test_chat_models.py` covering\nthese scenarios.\n* **Regression**: Ran the full test suite (`make -C libs/partners/ollama\ntest`), passing 29 tests (previously 26).\n* **Lint/Format**: Verified with `make lint_package` and `make format`.\n\n---------\n\nCo-authored-by: Mohan Kumar Sagadevan <mohankumarsagadevan@Mohans-MacBook-Air.local>\nCo-authored-by: Mason Daugherty <mason@langchain.dev>\nCo-authored-by: Mason Daugherty <github@mdrxy.com>",
+  "target_file": "libs/partners/ollama/langchain_ollama/chat_models.py",
+  "why_this_is_juicy": "ChatOllama crashes with 'unexpected keyword' when agents pass OpenAI-style response_format\u2014breaks create_agent out of the box.",
+  "score": {
+    "demo_score": 94.0,
+    "clarity_score": 8.0,
+    "issue_closed": true,
+    "focused_fix": true,
+    "recent_fix": true,
+    "bug_type": "other",
+    "visceral": true,
+    "juicy_reason": "ChatOllama crashes with 'unexpected keyword' when agents pass OpenAI-style response_format\u2014breaks create_agent out of the box.",
+    "changed_lines": 152
+  }
+}

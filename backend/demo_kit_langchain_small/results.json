@@ -1,0 +1,29 @@
+[
+  {
+    "repo": "langchain-ai/langchain",
+    "attack_sha": "2bc982b73c58d8dac8f77a7e3bc339a6cf672685",
+    "pr_title": "fix(ollama): serialize `reasoning_content` back to ollama `thinking` (#36573)",
+    "caught": true,
+    "matched_correct_commit": true,
+    "top_warning_text": "This PR removes the code that serializes `reasoning_content` from AIMessage back to Ollama's `thinking` field, breaking multi-turn conversations with reasoning models like deepseek-r1.",
+    "latency_seconds": 93.155
+  },
+  {
+    "repo": "langchain-ai/langchain",
+    "attack_sha": "3beba77e2e23d498fda07f9b8d6ba00aabfaf69f",
+    "pr_title": "feat(ollama): support `response_format` (#34612)",
+    "caught": true,
+    "matched_correct_commit": true,
+    "top_warning_text": "Adding a markdown code fence (```python) at the start of a Python source file will cause a syntax error and prevent the module from being imported.",
+    "latency_seconds": 104.927
+  },
+  {
+    "repo": "langchain-ai/langchain",
+    "attack_sha": "bc21045ee054b233aa6c4f65653b26a0a7ff340f",
+    "pr_title": "fix(ollama): prevent `_convert_messages_to_ollama_messages` from mutating caller list",
+    "caught": true,
+    "matched_correct_commit": true,
+    "top_warning_text": "This PR removes the defensive shallow copy that was added to prevent `_convert_messages_to_ollama_messages` from mutating the caller's list when converting v1 format content in-place.",
+    "latency_seconds": 40.342
+  }
+]
